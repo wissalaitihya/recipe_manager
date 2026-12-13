@@ -1,5 +1,5 @@
-# Ignorer les images ajoutées par les utilisateurs
+# Ignorer les images uploadées
 /uploads/*
 
-# Conserver le dossier uploads dans Git
+# Conserver le dossier uploads
 !/uploads/.gitkeep
