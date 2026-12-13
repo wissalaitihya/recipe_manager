@@ -471,3 +471,13 @@ body {
 .search-form .form-input {
   flex: 1;
 }
+
+
+.site-footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+}

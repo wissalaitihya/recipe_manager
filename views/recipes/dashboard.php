@@ -1004,6 +1004,7 @@ $food_photos = [
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
+         <?php include __DIR__ . '/../includes/footer.php'; ?>
     </main>
 
     <!-- MODAL: ADD / EDIT -->
