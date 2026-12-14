@@ -5,10 +5,24 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit();
 }
+
 require_once __DIR__ . '/../../models/favorites.php';
 $favoriteModel = new Favorite_model();
 $recipes = $favoriteModel->getFavorite($_SESSION['user_id']);
 $user_name = $_SESSION['user_name'] ?? 'Utilisateur';
+
+// Images par défaut, comme dans le dashboard.
+$food_photos = [
+    'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80',
+    'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80',
+    'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80',
+    'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80',
+    'https://images.unsplash.com/photo-1553530666-ba2a8e36ba70?w=600&q=80',
+    'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80',
+    'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80',
+    'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80',
+    'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80',
+];
 
 ?>
 <!DOCTYPE html>
