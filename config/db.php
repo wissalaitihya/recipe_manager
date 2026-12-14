@@ -6,7 +6,7 @@ class Database
     private $dbname = 'matbakhi_db';
     private $user = 'root';
     private $pass = '';
-    private static $instance = null;
+    private static ?self $instance = null;
     private $conn;
     private function __construct()
     {
@@ -24,7 +24,7 @@ class Database
         }
     }
 
-    public static function getInstance()
+    public static function getInstance(): self
     {
         if (self::$instance === null) {
             self::$instance = new Database();

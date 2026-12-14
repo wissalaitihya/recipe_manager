@@ -2,16 +2,16 @@
 
 require_once __DIR__ . '/../config/db.php';
 
-class Recette_model
+class RecipeModel
 {
-    private $pdo;
+    private PDO $pdo;
 
-    function __construct()
+    public function __construct()
     {
         $this->pdo = Database::getInstance()->getConnection();
     }
 
-    function create_recette($users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $image = null)
+    public function create_recette($users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $image = null): bool
     {
         $sql = "INSERT INTO recette (users_id, categories_id, title, temp_de_production, ingredient, instructions, portions, image) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -20,7 +20,7 @@ class Recette_model
         return $stmt->execute([$users_id, $categories_id, $title, $temp_de_production, $ingredient, $instructions, $portions, $image]);
     }
 
-    public function getAllRecipes($category_id = null)
+    public function getAllRecipes($category_id = null): array
     {
         $sql = "SELECT r.*, c.name as category_name, u.username as chef_name
                 FROM recette r 
@@ -40,7 +40,7 @@ class Recette_model
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getRecipesByUser($user_id, $category_id = null, $search = null)
+    public function getRecipesByUser($user_id, $category_id = null, $search = null): array
     {
         $sql = "SELECT r.*, c.name as category_name 
                 FROM recette r 
@@ -64,7 +64,7 @@ class Recette_model
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function update_recette($id, $users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $image = null)
+    public function update_recette($id, $users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $image = null): bool
     {
         if ($image) {
             $sql = "UPDATE recette SET title = ?, categories_id = ?, temp_de_production = ?, ingredient = ?, instructions = ?, portions = ?, image = ? 
@@ -79,10 +79,12 @@ class Recette_model
         }
     }
 
-    public function delete_recette($users_id, $id)
+    public function delete_recette($users_id, $id): bool
     {
         $sql = "DELETE FROM recette WHERE users_id = ? AND id = ?";
         $stmt = $this->pdo->prepare($sql);
         return $stmt->execute([$users_id, $id]);
     }
 }
+
+class_alias(RecipeModel::class, 'Recette_model');

@@ -8,7 +8,7 @@ class RecipeController
 
     public function __construct()
     {
-        $this->recipeModel = new Recette_model();
+        $this->recipeModel = new RecipeModel();
     }
 
     public function favorites()
