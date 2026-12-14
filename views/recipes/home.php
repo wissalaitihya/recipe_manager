@@ -7,10 +7,10 @@ require_once __DIR__ . '/../../models/recipe.php';
 session_start();
 $is_logged_in = isset($_SESSION['user_id']);
 
-$categoryModel = new Category_model();
+$categoryModel = new CategoryModel();
 $categories = $categoryModel->getCategories();
 
-$recipeModel = new Recette_model();
+$recipeModel = new RecipeModel();
 
 // Filter by category if set
 $filter_category = isset($_GET['category']) ? (int) $_GET['category'] : null;

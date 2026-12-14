@@ -8,10 +8,10 @@ if (!isset($_SESSION['user_id'])) {
 require_once __DIR__ . '/../../models/category.php';
 require_once __DIR__ . '/../../models/recipe.php';
 
-$categoryModel = new Category_model();
+$categoryModel = new CategoryModel();
 $categories = $categoryModel->getCategories();
 
-$recipeModel = new Recette_model();
+$recipeModel = new RecipeModel();
 $filter_category = isset($_GET['category']) ? $_GET['category'] : null;
 $search = isset($_GET["search"]) ? $_GET["search"] : null;
 $recipes = $recipeModel->getRecipesByUser($_SESSION['user_id'], $filter_category, $search);
