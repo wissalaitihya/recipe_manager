@@ -43,6 +43,12 @@ class RecipeController
             $ingredient = $_POST['ingredients'] ?? '';
             $instructions = $_POST['instructions'] ?? '';
             $portions = $_POST['portions'] ?? '';
+            $visibility = $_POST['visibility'] ?? (empty($id) ? 'private' : null);
+
+        if ($visibility !== null && !in_array($visibility, ['public', 'private'], true)) {
+            http_response_code(400);
+            exit('Visibilité invalide.');
+        }
 
             // Handle image upload
             $imageName = null;
@@ -60,13 +66,36 @@ class RecipeController
 
             if (!empty($title) && !empty($categories_id)) {
                 if (empty($id)) {
-                    $this->createRecipe($users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $imageName);
-                    $_SESSION['success'] = "Recette créée avec succès!";
-                } else {
-                    $this->updateRecipe($id, $users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $imageName);
-                    $_SESSION['success'] = "Recette modifiée avec succès!";
-                }
-            }
+                    $this->createRecipe(
+                    $users_id,
+                    $title,
+                    $categories_id,
+                    $temp_de_production,
+                    $ingredient,
+                    $instructions,
+                    $portions,
+                    $imageName,
+                    $visibility
+                );
+
+                $_SESSION['success'] = "Recette créée avec succès!";
+            } else {
+                $this->updateRecipe(
+                $id,
+                $users_id,
+                $title,
+                $categories_id,
+                $temp_de_production,
+                $ingredient,
+                $instructions,
+                $portions,
+                $imageName,
+                $visibility
+            );
+
+            $_SESSION['success'] = "Recette modifiée avec succès!";
+        }
+    }
             header("Location: ../views/recipes/dashboard.php");
             exit();
         }
@@ -93,10 +122,29 @@ class RecipeController
     }
 
     // Create a new recipe
-    public function createRecipe($users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $image = null)
-    {
-        return $this->recipeModel->create_recette($users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $image);
-    }
+    public function createRecipe(
+        int $users_id,
+        string $title,
+        int $categories_id,
+        string $temp_de_production,
+        string $ingredient,
+        string $instructions,
+        string $portions,
+        ?string $image = null,
+        string $visibility = 'private'
+): bool {
+    return $this->recipeModel->create_recette(
+        $users_id,
+        $title,
+        $categories_id,
+        $temp_de_production,
+        $ingredient,
+        $instructions,
+        $portions,
+        $image,
+        $visibility
+    );
+}
 
     public function updateRecipe($id, $users_id, $title, $categories_id, $temp_de_production, $ingredient, $instructions, $portions, $image = null)
     {

@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS recette (
     ingredient varchar(255),
     instructions varchar(255),
     portions varchar(100),
+    visibility ENUM('public', 'private') NOT NULL DEFAULT 'public',
     foreign key (users_id)references users(id) on delete cascade,
     foreign key (categories_id)references categories(id) on delete cascade
 );
