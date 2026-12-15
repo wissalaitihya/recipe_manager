@@ -972,6 +972,15 @@ $food_photos = [
                         </div>
                         <div class="card-body">
                             <h3 class="card-title"><?= htmlspecialchars($recipe['title']) ?></h3>
+                            <?php if ($recipe['visibility'] === 'public'): ?>
+                                <span style="color:green; font-size:13px;">
+                                    🌐 Publique
+                                </span>
+                            <?php else: ?>
+                                <span style="color:#92400e; font-size:13px;">
+                                    🔒 Privée
+                                </span>
+                            <?php endif; ?>
                             <div class="card-meta">
                                 <span>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
@@ -1025,6 +1034,20 @@ $food_photos = [
                             <?php foreach ($categories as $cat): ?>
                                 <option value="<?= $cat['id'] ?>"><?= htmlspecialchars($cat['name']) ?></option>
                             <?php endforeach; ?>
+                        </select>
+
+                    </div>
+                    <div class="fg">
+                        <label class="fl" for="visibility">Visibilité</label>
+
+                        <select id="visibility" name="visibility" class="fsel" required>
+                            <option value="private" selected>
+                                Privée - Seulement moi
+                            </option>
+
+                            <option value="public">
+                                Publique - Visible par tous
+                            </option>
                         </select>
                     </div>
                     <div class="frow">
@@ -1090,6 +1113,9 @@ $food_photos = [
                     document.getElementById('recipeId').value = data.id;
                     document.getElementById('title').value = data.title;
                     document.getElementById('category').value = data.categories_id;
+
+                    document.getElementById('visibility').value = data.visibility || 'private';
+
                     document.getElementById('prep_time').value = data.temp_de_production;
                     document.getElementById('portions').value = data.portions;
                     document.getElementById('ingredients').value = data.ingredient || '';
@@ -1099,11 +1125,15 @@ $food_photos = [
                     document.getElementById('modalTitle').textContent = 'Nouvelle Recette';
                     document.getElementById('recipeId').value = '';
                     document.querySelector('#recipeModal form').reset();
+
+                    document.getElementById('visibility').value = 'private';
+
                     document.getElementById('preview').style.display = 'none';
                 }
                 document.getElementById('recipeModal').classList.add('open');
             }
         }
+
         function closeModal() {
             document.querySelectorAll('.overlay').forEach(o => o.classList.remove('open'));
         }
