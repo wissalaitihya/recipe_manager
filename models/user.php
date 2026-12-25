@@ -7,6 +7,7 @@ class User
     private $username;
     private $email;
     private $password;
+    private $role;
     private $pdo;
 
     public function __construct()
@@ -25,6 +26,7 @@ class User
 
     public function setPassword($password) { $this->password = $password; }
     public function getPassword() { return $this->password; }
+    public function getRole() { return $this->role; }
 
     public function register()
     {
@@ -40,7 +42,7 @@ class User
 
     public function login()
     {
-        $sql = "SELECT id, username, password FROM users WHERE email = ?";
+        $sql = "SELECT id, username, role FROM users WHERE email = ?";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$this->email]);
         $userRow = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -48,6 +50,7 @@ class User
         if ($userRow && password_verify($this->password, $userRow['password'])) {
             $this->id = $userRow['id'];
             $this->username = $userRow['username'];
+            $this->role = $userRow['role'];
             return true;
         }
         return false;
