@@ -1,0 +1,58 @@
+<?php
+
+require_once __DIR__ . '/../config/db.php';
+
+class Admin
+{
+    private $pdo;
+
+    public function __construct()
+    {
+        $this->pdo = Database::getInstance()->getConnection();
+    }
+
+    public function countUsers()
+    {
+        $sql = "SELECT COUNT(*) FROM users";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchColumn();
+    }
+
+    public function countRecipes()
+    {
+        $sql = "SELECT COUNT(*) FROM recette";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchColumn();
+    }
+
+    public function countPublicRecipes()
+    {
+        $sql = "SELECT COUNT(*) FROM recette WHERE visibility = ?";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['public']);
+
+        return $stmt->fetchColumn();
+    }
+
+    public function countPrivateRecipes()
+    {
+        $sql = "SELECT COUNT(*) FROM recette WHERE visibility = ?";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['private']);
+
+        return $stmt->fetchColumn();
+    }
+
+    public function countCategories()
+    {
+        $sql = "SELECT COUNT(*) FROM categories";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchColumn();
+    }
+}
