@@ -35,15 +35,21 @@ class AuthController
             $_SESSION['user_name'] = $user->getUsername();
             $_SESSION['role'] = $user->getRole();
 
-            header("Location: ../views/recipes/dashboard.php");
+            if ($_SESSION['role'] === 'admin') {
+                header("Location: /Recipe_M/controllers/adminController.php");
+                exit();
+            }
+
+            header("Location: /Recipe_M/views/recipes/dashboard.php");
             exit();
 
         } else {
-            header("Location: ../views/auth/login.php?error=Identifiants+incorrects");
+            header("Location: /Recipe_M/views/auth/login.php?error=Identifiants+incorrects");
             exit();
         }
     }
 }
+    
 
     public function handleRegister()
     {
@@ -67,13 +73,18 @@ class AuthController
             $_SESSION['user_name'] = $user->getUsername();
             $_SESSION['role'] = $user->getRole();
 
-            header("Location: ../views/recipes/dashboard.php");
+            if ($_SESSION['role'] === 'admin') {
+                header("Location: adminController.php");
+            } else {
+                header("Location: ../views/recipes/dashboard.php");
+            }
+
             exit();
 
         } else {
             header("Location: ../views/auth/login.php?error=Identifiants+incorrects");
             exit();
-            }
+        }
         }
     }
 

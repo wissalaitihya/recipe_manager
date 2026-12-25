@@ -21,6 +21,7 @@ class AdminController
         $publicRecipes = $this->adminModel->countPublicRecipes();
         $privateRecipes = $this->adminModel->countPrivateRecipes();
         $totalCategories = $this->adminModel->countCategories();
+        $users = $this->adminModel->getAllUsers();
 
         require __DIR__ . '/../views/admin/dashboard.php';
     }
