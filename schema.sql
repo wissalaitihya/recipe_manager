@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS users (
     id int auto_increment primary key,
     username varchar(150) not null unique,
     email varchar(150) not null unique,
-    password varchar(150)
+    password varchar(150),
+    role ENUM('user', 'admin') NOT NULL DEFAULT 'user'
 );
 
 CREATE TABLE IF NOT EXISTS categories (
