@@ -9,7 +9,7 @@ class AdminController
 
     public function __construct()
     {
-        exigerAdmin();
+        Auth::exigerAdmin();
 
         $this->adminModel = new Admin();
     }

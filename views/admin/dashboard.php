@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../../includes/auth.php';
 
-exigerAdmin();
+Auth::exigerAdmin();
 
 if (!isset($totalUsers)) {
     header('Location: ../../controllers/AdminController.php');
