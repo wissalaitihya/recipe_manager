@@ -33,6 +33,7 @@ Matbakhi est une application web de gestion et de partage de recettes culinaires
 
 | Rôle | Email | Mot de passe |
 |user |test@matbakhi.com|123456789|
+|admin |admin@matbakhi.com|admin123|
 | Administrateur | 
 | Membre |
 

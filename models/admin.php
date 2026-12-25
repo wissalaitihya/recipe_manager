@@ -66,4 +66,19 @@ class Admin
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+    public function getAllRecipes()
+{
+    $sql = "SELECT r.id, r.title, r.visibility,
+                   u.username AS author,
+                   c.name AS category
+            FROM recette r
+            JOIN users u ON r.users_id = u.id
+            JOIN categories c ON r.categories_id = c.id
+            ORDER BY r.id DESC";
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 }

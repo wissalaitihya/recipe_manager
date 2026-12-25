@@ -109,6 +109,23 @@ if (!isset($totalUsers)) {
 .users-table tr:hover {
     background-color: #faf5ef;
 }
+.badge-public {
+    background-color: #e6f4ea;
+    color: #287a3e;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.badge-private {
+    background-color: #fff0db;
+    color: #a66b15;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
     </style>
 </head>
 
@@ -159,9 +176,11 @@ if (!isset($totalUsers)) {
         </div>
 
     </div>
-    <section class="users-section">
+    </section>
 
-    <h2>Gestion des utilisateurs</h2>
+<section class="users-section">
+
+    <h2>Gestion des recettes</h2>
 
     <div class="table-container">
         <table class="users-table">
@@ -178,18 +197,9 @@ if (!isset($totalUsers)) {
                 <?php foreach ($users as $user): ?>
                     <tr>
                         <td><?= (int) $user['id'] ?></td>
-
-                        <td>
-                            <?= htmlspecialchars($user['username'], ENT_QUOTES, 'UTF-8') ?>
-                        </td>
-
-                        <td>
-                            <?= htmlspecialchars($user['email'], ENT_QUOTES, 'UTF-8') ?>
-                        </td>
-
-                        <td>
-                            <?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?>
-                        </td>
+                        <td><?= htmlspecialchars($user['username'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars($user['email'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
@@ -198,6 +208,43 @@ if (!isset($totalUsers)) {
 
 </section>
 
+<section class="users-section">
+
+    <h2>Gestion des recettes publiques</h2>
+
+    <div class="table-container">
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titre</th>
+                    <th>Auteur</th>
+                    <th>Catégorie</th>
+                    <th>Visibilité</th>
+                </tr>
+            </thead>
+
+            <tbody>
+              <?php foreach ($allRecipes as $recipe): ?>
+                    <tr>
+                        <td><?= (int) $recipe['id'] ?></td>
+                        <td><?= htmlspecialchars($recipe['title'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars($recipe['author'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars($recipe['category'], ENT_QUOTES, 'UTF-8') ?></td>
+                       <td>
+    <?php if ($recipe['visibility'] === 'public'): ?>
+        <span class="badge-public">Publique</span>
+    <?php else: ?>
+        <span class="badge-private">Privée</span>
+    <?php endif; ?>
+</td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+
+</section>
 </main>
 
 </body>

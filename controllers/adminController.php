@@ -15,16 +15,18 @@ class AdminController
     }
 
     public function dashboard()
-    {
-        $totalUsers = $this->adminModel->countUsers();
-        $totalRecipes = $this->adminModel->countRecipes();
-        $publicRecipes = $this->adminModel->countPublicRecipes();
-        $privateRecipes = $this->adminModel->countPrivateRecipes();
-        $totalCategories = $this->adminModel->countCategories();
-        $users = $this->adminModel->getAllUsers();
+{
+    $totalUsers = $this->adminModel->countUsers();
+    $totalRecipes = $this->adminModel->countRecipes();
+    $publicRecipes = $this->adminModel->countPublicRecipes();
+    $privateRecipes = $this->adminModel->countPrivateRecipes();
+    $totalCategories = $this->adminModel->countCategories();
 
-        require __DIR__ . '/../views/admin/dashboard.php';
-    }
+    $users = $this->adminModel->getAllUsers();
+    $allRecipes = $this->adminModel->getAllRecipes();
+
+    require __DIR__ . '/../views/admin/dashboard.php';
+}
 }
 
 $adminController = new AdminController();
