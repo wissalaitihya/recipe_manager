@@ -893,6 +893,13 @@ $food_photos = [
         <span class="t-name"><?= htmlspecialchars($user_name) ?></span>
         <div class="t-sep"></div>
         <a href="favorites.php" class="red">❤️ Mes Favoris</a>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+
+    <a href="/Recipe_M/controllers/adminController.php">
+        Administration
+    </a>
+
+<?php endif; ?>
         <a href="home.php">Home</a>
         <a href="../../controllers/AuthController.php?action=logout">Déconnexion</a>
     </nav>

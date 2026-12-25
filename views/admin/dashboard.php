@@ -180,7 +180,7 @@ if (!isset($totalUsers)) {
 
 <section class="users-section">
 
-    <h2>Gestion des recettes</h2>
+    <h2>Gestion des utilisateurs</h2>
 
     <div class="table-container">
         <table class="users-table">
@@ -210,7 +210,7 @@ if (!isset($totalUsers)) {
 
 <section class="users-section">
 
-    <h2>Gestion des recettes publiques</h2>
+    <h2>Gestion des recettes</h2>
 
     <div class="table-container">
         <table class="users-table">
