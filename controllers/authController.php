@@ -14,52 +14,65 @@ class AuthController
     }
 
     public function handleLogin()
-    {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $email = $_POST['email'] ?? '';
-            $password = $_POST['password'] ?? '';
+{
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $email = $_POST['email'] ?? '';
+        $password = $_POST['password'] ?? '';
 
-            $user = new User();
-            $user->setEmail($email);
-            $user->setPassword($password);
+        $user = new User();
+        $user->setEmail($email);
+        $user->setPassword($password);
 
-            if ($user->login()) {
+        if ($user->login()) {
+
+            if (session_status() === PHP_SESSION_NONE) {
                 session_start();
-                $_SESSION['user_id'] = $user->getId();
-                $_SESSION['user_name'] = $user->getUsername();
-                header("Location: ../views/recipes/dashboard.php");
-                exit();
-            } else {
-                header("Location: ../views/auth/login.php?error=Identifiants+incorrects");
-                exit();
             }
+
+            session_regenerate_id(true);
+
+            $_SESSION['user_id'] = $user->getId();
+            $_SESSION['user_name'] = $user->getUsername();
+            $_SESSION['role'] = $user->getRole();
+
+            header("Location: ../views/recipes/dashboard.php");
+            exit();
+
+        } else {
+            header("Location: ../views/auth/login.php?error=Identifiants+incorrects");
+            exit();
         }
     }
+}
 
     public function handleRegister()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $username = $_POST['name'] ?? '';
-            $email = $_POST['email'] ?? '';
-            $password = $_POST['password'] ?? '';
-            $password_confirm = $_POST['password_confirm'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $password = $_POST['password'] ?? '';
 
-            if ($password !== $password_confirm) {
-                header("Location: ../views/auth/register.php?error=Les+mots+de+passe+ne+correspondent+pas");
-                exit();
+        $user = new User();
+        $user->setEmail($email);
+        $user->setPassword($password);
+
+        if ($user->login()) {
+
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
             }
 
-            $user = new User();
-            $user->setUsername($username);
-            $user->setEmail($email);
-            $user->setPassword($password);
+            session_regenerate_id(true);
 
-            if ($user->register()) {
-                header("Location: ../views/auth/login.php?success=Inscription+reussie.+Veuillez+vous+connecter.");
-                exit();
-            } else {
-                header("Location: ../views/auth/register.php?error=Email+deja+utilise+ou+erreur");
-                exit();
+            $_SESSION['user_id'] = $user->getId();
+            $_SESSION['user_name'] = $user->getUsername();
+            $_SESSION['role'] = $user->getRole();
+
+            header("Location: ../views/recipes/dashboard.php");
+            exit();
+
+        } else {
+            header("Location: ../views/auth/login.php?error=Identifiants+incorrects");
+            exit();
             }
         }
     }
