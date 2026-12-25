@@ -55,4 +55,15 @@ class Admin
 
         return $stmt->fetchColumn();
     }
+    public function getAllUsers()
+{
+    $sql = "SELECT id, username, email, role
+            FROM users
+            ORDER BY id ASC";
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 }

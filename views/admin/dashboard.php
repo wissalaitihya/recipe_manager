@@ -79,6 +79,36 @@ if (!isset($totalUsers)) {
             color: #b63828;
             margin: 10px 0;
         }
+        .users-section {
+    margin-top: 40px;
+}
+
+.table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.users-table th {
+    background-color: #b63828;
+    color: white;
+}
+
+.users-table tr:hover {
+    background-color: #faf5ef;
+}
     </style>
 </head>
 
@@ -129,6 +159,44 @@ if (!isset($totalUsers)) {
         </div>
 
     </div>
+    <section class="users-section">
+
+    <h2>Gestion des utilisateurs</h2>
+
+    <div class="table-container">
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <?php foreach ($users as $user): ?>
+                    <tr>
+                        <td><?= (int) $user['id'] ?></td>
+
+                        <td>
+                            <?= htmlspecialchars($user['username'], ENT_QUOTES, 'UTF-8') ?>
+                        </td>
+
+                        <td>
+                            <?= htmlspecialchars($user['email'], ENT_QUOTES, 'UTF-8') ?>
+                        </td>
+
+                        <td>
+                            <?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+
+</section>
 
 </main>
 
