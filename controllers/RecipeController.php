@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 require_once __DIR__ . '/../models/recipe.php';
 require_once __DIR__ . '/../config/db.php';
 
@@ -154,6 +155,7 @@ public function updateRecipe($id, $users_id, $title, $categories_id, $temp_de_pr
     public function handleRequest()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+             Csrf::verify();
             $action = $_POST['action'] ?? '';
             if ($action === 'delete') {
                 $this->delete();

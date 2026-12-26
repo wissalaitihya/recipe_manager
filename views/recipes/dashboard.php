@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../includes/csrf.php';
 include __DIR__ . '/../includes/headre.php';
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
@@ -1031,6 +1032,7 @@ $food_photos = [
                 <button class="modal-x" onclick="closeModal()">&times;</button>
             </div>
             <form action="../../controllers/RecipeController.php" method="POST" enctype="multipart/form-data">
+                <?= Csrf::field() ?>
                 <input type="hidden" name="id" id="recipeId">
                 <div class="modal-body">
                     <div class="fg"><label class="fl">Titre</label>
@@ -1101,6 +1103,7 @@ $food_photos = [
             <div class="modal-foot">
                 <button type="button" class="btn btn-secondary" onclick="closeModal()">Annuler</button>
                 <form action="../../controllers/RecipeController.php" method="POST" style="display:inline">
+                    <?= Csrf::field() ?>
                     <input type="hidden" name="action" value="delete">
                     <input type="hidden" name="id" id="deleteRecipeId">
                     <button type="submit" class="btn btn-danger">Supprimer</button>
