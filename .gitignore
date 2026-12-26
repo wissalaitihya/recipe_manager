@@ -1,5 +1,27 @@
-# Ignorer les images uploadées
-/uploads/*
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# Conserver le dossier uploads
-!/uploads/.gitkeep
+# Éditeurs et IDE
+.vscode/
+.idea/
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Dépendances Composer
+/vendor/
+
+# Configuration locale
+config/config.local.php
+config/db.local.php
+includes/config.local.php
+
+# Variables d'environnement
+.env
+.env.*
+!.env.example
