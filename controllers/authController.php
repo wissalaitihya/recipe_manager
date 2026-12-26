@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../models/user.php';
+require_once __DIR__ . '/../includes/csrf.php';
 
 class AuthController
 {
@@ -89,12 +90,18 @@ class AuthController
     }
 
     public function handleLogout()
-    {
-        session_start();
+   {
+      if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        Csrf::verify();
+
         session_unset();
         session_destroy();
+
         header("Location: ../views/auth/login.php");
         exit();
+    }
+
+    http_response_code(405);
     }
 }
 

@@ -101,6 +101,12 @@ Les contrôles doivent être vérifiés dans le traitement des images.
 - Vérifier la configuration sécurisée des cookies de session en production.
 - Centraliser la validation des données.
 
+## Limites et améliorations possibles
+
+- Renforcer la validation du type MIME et de la taille des fichiers uploadés.
+- Ajouter davantage de validations côté serveur.
+- Ajouter des tests automatisés de sécurité.
+
 ## 12. Conclusion
 
 L'application Matbakhi possède plusieurs mécanismes de sécurité, notamment le hachage des mots de passe, les requêtes préparées, l'échappement HTML et le contrôle des rôles.

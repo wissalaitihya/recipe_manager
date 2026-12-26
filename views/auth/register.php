@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../includes/csrf.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -250,6 +250,7 @@ session_start();
     <?php endif; ?>
 
     <form action="../../controllers/AuthController.php?action=register" method="POST">
+        <?= Csrf::field() ?>
       <div class="form-group">
         <label class="form-label" for="name">Nom complet</label>
         <input

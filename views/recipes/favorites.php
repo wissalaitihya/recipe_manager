@@ -1,6 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE)
-    session_start();
+require_once __DIR__ . '/../../includes/csrf.php';
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit();
@@ -539,8 +538,10 @@ $food_photos = [
         <nav class="nav">
             <a href="home.php" class="nav-link">Accueil</a>
             <a href="dashboard.php" class="nav-link">Mes Recettes</a>
-            <a href="../../controllers/AuthController.php?action=logout" class="btn-primary">Déconnexion</a>
-        </nav>
+<form action="../../controllers/AuthController.php?action=logout" method="POST">
+    <?= Csrf::field() ?>
+    <button type="submit" class="btn-primary">Déconnexion</button>
+</form>        </nav>
     </header>
 
     <!-- HERO SECTION -->
@@ -603,14 +604,20 @@ $food_photos = [
                     <div class="recipe-card">
                         <div class="recipe-image-wrapper">
                             <img src="<?= $recipePhoto ?>" alt="<?= htmlspecialchars($recipe['title']) ?>" loading="lazy">
-                            <a href="../../controllers/FavController.php?action=toggleFavoriteFav&id=<?= $recipe['id'] ?>"
-                                class="recipe-fav-btn" title="Retirer des favoris">
+                           <form action="../../controllers/FavController.php?action=toggleFavoriteFav" method="POST">
+
+    <?= Csrf::field() ?>
+
+    <input type="hidden" name="id" value="<?= (int) $recipe['id'] ?>">
+
+    <button type="submit" class="recipe-fav-btn" title="Retirer des favoris" aria-label="Retirer des favoris">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                     fill="var(--heart)">
                                     <path
                                         d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                                 </svg>
-                            </a>
+                            </button>
+</form>
                         </div>
                         <div class="recipe-body">
                             <span
@@ -638,8 +645,13 @@ $food_photos = [
                                 </div>
                             </div>
                             <div class="recipe-actions">
-                                <a href="../../controllers/FavController.php?action=toggleFavoriteFav&id=<?= $recipe['id'] ?>"
-                                    class="btn-action btn-remove" style="flex: 1;">
+                                <form action="../../controllers/FavController.php?action=toggleFavoriteFav" method="POST" style="flex: 1;">
+
+    <?= Csrf::field() ?>
+
+    <input type="hidden" name="id" value="<?= (int) $recipe['id'] ?>">
+
+    <button type="submit" class="btn-action btn-remove" style="width: 100%;">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round" style="margin-right: 4px; vertical-align: middle;">
@@ -647,7 +659,8 @@ $food_photos = [
                                         <line x1="6" y1="6" x2="18" y2="18" />
                                     </svg>
                                     Retirer des favoris
-                                </a>
+                                    </button>
+</form>
                             </div>
                         </div>
                     </div>

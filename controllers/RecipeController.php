@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 require_once __DIR__ . '/../models/recipe.php';
 require_once __DIR__ . '/../config/db.php';
 
@@ -103,7 +104,6 @@ class RecipeController
 
     public function delete()
     {
-        session_start();
         $users_id = $_SESSION['user_id'] ?? null;
         if (!$users_id) {
             header("Location: ../views/auth/login.php");
@@ -154,6 +154,7 @@ public function updateRecipe($id, $users_id, $title, $categories_id, $temp_de_pr
     public function handleRequest()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+             Csrf::verify();
             $action = $_POST['action'] ?? '';
             if ($action === 'delete') {
                 $this->delete();
@@ -163,35 +164,28 @@ public function updateRecipe($id, $users_id, $title, $categories_id, $temp_de_pr
         }
     }
     public function toggleFavorite()
-    {
-        require_once __DIR__ . '/../models/favorites.php';
-        $favoriteModel = new Favorite_model();
+{
+    require_once __DIR__ . '/../models/favorites.php';
+    $favoriteModel = new Favorite_model();
 
-        $user_id = $_SESSION['user_id'] ?? null;
-        $recipe_id = $_GET['id'] ?? null;
+    $user_id = $_SESSION['user_id'] ?? null;
+    $recipe_id = $_GET['id'] ?? null;
 
-        if ($user_id && $recipe_id) {
-            if ($favoriteModel->isFavorite($user_id, $recipe_id)) {
-                $favoriteModel->removeFavorite($user_id, $recipe_id);
-            } else {
-                $favoriteModel->addFavorite($user_id, $recipe_id);
-            }
+    if ($user_id && $recipe_id) {
+        if ($favoriteModel->isFavorite($user_id, $recipe_id)) {
+            $favoriteModel->removeFavorite($user_id, $recipe_id);
+        } else {
+            $favoriteModel->addFavorite($user_id, $recipe_id);
         }
-
-        header("Location: " . ($_GET['redirect'] ?? '../views/recipes/favorites.php'));
-        exit();
     }
+
+    header("Location: " . ($_GET['redirect'] ?? '../views/recipes/favorites.php'));
+    exit();
+}
 }
 
 // Handle requests
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $recipeController = new RecipeController();
     $recipeController->handleRequest();
-} elseif (isset($_GET['action']) && $_GET['action'] === 'toggleFavorite') {
-    $recipeController = new RecipeController();
-    $recipeController->toggleFavorite();
 }
