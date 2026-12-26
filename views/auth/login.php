@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../../includes/csrf.php';
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -257,6 +258,7 @@ session_start();
     <?php endif; ?>
 
     <form action="../../controllers/AuthController.php?action=login" method="POST">
+       <?= Csrf::field() ?>
       <div class="form-group">
         <label class="form-label" for="email">Email</label>
         <input type="email" id="email" name="email" class="form-input" placeholder="votre@email.com" required>

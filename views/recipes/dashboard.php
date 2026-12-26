@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../includes/csrf.php';
-include __DIR__ . '/../includes/headre.php';
+
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit();
@@ -281,9 +281,9 @@ $food_photos = [
 
         /* MAIN */
         main {
-            margin-left: var(--sidebar-w);
-            padding: 0.5rem 1rem;
-            min-height: 100vh;
+             margin-left: var(--sidebar-w);
+             padding: calc(var(--topbar-h) + 1rem) 1rem 2rem;
+             min-height: 100vh;
         }
 
         .back-link {
@@ -792,26 +792,52 @@ $food_photos = [
             gap: 1rem;
         }
 
-        @media (max-width:780px) {
-            .sidebar {
-                transform: translateX(-100%);
-            }
+            .topbar .logout-btn {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--mid);
+    padding: .3rem .65rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-            .topbar {
-                left: 0;
-            }
+.topbar .logout-btn:hover {
+    background: var(--bg);
+    color: var(--text);
+}
 
-            main {
-                margin-left: 0;
-                padding-left: 1.2rem;
-                padding-right: 1.2rem;
-            }
+.dashboard-footer {
+    margin-top: 40px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
 
-            .grid {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            }
-        }
-    </style>
+@media (max-width: 780px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .topbar {
+        left: 0;
+    }
+
+    main {
+        margin-left: 0;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+</style>
 </head>
 
 <body>
@@ -902,7 +928,10 @@ $food_photos = [
 
 <?php endif; ?>
         <a href="home.php">Home</a>
-        <a href="../../controllers/AuthController.php?action=logout">Déconnexion</a>
+        <form action="../../controllers/AuthController.php?action=logout" method="POST">
+    <?= Csrf::field() ?>
+    <button type="submit" class="logout-btn">Déconnexion</button>
+</form>
     </nav>
 
     <!-- MAIN -->
@@ -969,14 +998,26 @@ $food_photos = [
                         <div class="card-img">
                             <img src="<?= $photo ?>" alt="<?= htmlspecialchars($recipe['title']) ?>" loading="lazy">
                             <span class="card-cat"><?= htmlspecialchars($recipe['category_name']) ?></span>
-                            <a href="../../controllers/FavController.php?action=toggleFavoriteDash&id=<?= $recipe['id'] ?>"
-                                class="card-fav <?= $favoriteModel->isFavorite($_SESSION['user_id'], $recipe['id']) ? 'on' : '' ?>">
+<form action="../../controllers/FavController.php?action=toggleFavoriteDash" method="POST">
+
+    <?= Csrf::field() ?>
+
+    <input type="hidden" name="id" value="<?= (int) $recipe['id'] ?>">
+
+    <button type="submit"
+        aria-label="Modifier les favoris"
+        <button type="submit"
+    aria-label="Modifier les favoris"
+    class="card-fav <?= $favoriteModel->isFavorite($_SESSION['user_id'], $recipe['id']) ? 'on' : '' ?>">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round">                               class="card-fav <?= $favoriteModel->isFavorite($_SESSION['user_id'], $recipe['id']) ? 'on' : '' ?>">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
                                     stroke-linejoin="round">
                                     <path
                                         d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                                 </svg>
-                            </a>
+                           </button>
+</form>
                         </div>
                         <div class="card-body">
                             <h3 class="card-title"><?= htmlspecialchars($recipe['title']) ?></h3>
@@ -1021,7 +1062,9 @@ $food_photos = [
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
-         <?php include __DIR__ . '/../includes/footer.php'; ?>
+        <div class="dashboard-footer">
+    <?php include __DIR__ . '/../includes/footer.php'; ?>
+</div>
     </main>
 
     <!-- MODAL: ADD / EDIT -->

@@ -1,8 +1,7 @@
 <?php
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/csrf.php';
 
 require_once __DIR__ . '/../models/favorites.php';
 
@@ -23,7 +22,7 @@ class favoriteController
         }
 
         $user_id = $_SESSION['user_id'];
-        $recette_id = $_GET['id'] ?? null;
+       $recette_id = $_POST['id'] ?? null;
 
         if ($recette_id) {
             if ($this->favoriteModel->isFavorite($user_id, $recette_id)) {
@@ -45,7 +44,7 @@ class favoriteController
         }
 
         $user_id = $_SESSION['user_id'];
-        $recette_id = $_GET['id'] ?? null;
+        $recette_id = $_POST['id'] ?? null;
 
         if ($recette_id) {
             if ($this->favoriteModel->isFavorite($user_id, $recette_id)) {
@@ -59,7 +58,12 @@ class favoriteController
 }
 
 $action = $_GET['action'] ?? null;
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    exit();
+}
 
+Csrf::verify();
 $controller = new favoriteController();
 
 if ($action === 'toggleFavoriteDash') {
